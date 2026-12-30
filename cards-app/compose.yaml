@@ -1,0 +1,16 @@
+services:                           # my list of things to run
+  cards:                            # the name of this one
+    image: postgres:17              # what it's made from: Postgres 17
+    container_name: cards           # the name you see in docker ps
+    restart: unless-stopped         # if it crashes, start it again
+    environment:                    # settings for Postgres:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD} # its password but noone else can see it but me 
+    volumes:                        # where to save the data:
+      - /home/the_weird_panda/cards-db:/var/lib/postgresql/data
+
+  adminer:                             # the second app
+    image: adminer                     # made from the Adminer image
+    container_name: adminer            # its name in docker ps
+    restart: unless-stopped            # start again if it crashes
+    ports:
+      - "100.91.131.64:8081:8080"      # open it at port 8081, Tailscale only
